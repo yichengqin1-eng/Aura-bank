@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Private Banking - 高级财富管理系统</title>
+    <!-- 引入高级字体 Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 图标 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-crown"></i></div>
+                <h2>Aura <span>Bank</span></h2>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>全景概览</span>
+                </a>
+                <a href="assets.html" class="nav-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>我的资产</span>
+                </a>
+                <a href="investments.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>财富投资</span>
+                </a>
+                <a href="transfer.html" class="nav-item">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>转账汇款</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>黑金卡片</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>设置中心</span>
+                </a>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=V+I&background=DA291C&color=fff&rounded=true" alt="用户头像">
+                    <div class="user-info">
+                        <p class="user-name">覃先生 (VIP)</p>
+                        <p class="user-tier">私人银行客户</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <div class="greeting">
+                    <h1>上午好, <span>覃先生</span></h1>
+                    <p>欢迎回到您的专属私人财富空间，市场一切安好。</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box glass">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="搜索交易记录、资产或专属服务...">
+                    </div>
+                    <button class="icon-btn glass"><i class="fa-regular fa-bell"></i><span
+                            class="badge"></span></button>
+                    <button class="icon-btn glass"><i class="fa-solid fa-headset"></i></button>
+                </div>
+            </header>
+
+            <!-- 核心数据看板 -->
+            <div class="dashboard-grid">
+                <!-- 总资产卡片 -->
+                <div class="card glass premium-card">
+                    <div class="card-header">
+                        <h3>总资产折合 (CNY)</h3>
+                        <div class="premium-badge"><i class="fa-solid fa-shield-halved"></i> 资金最高级别保障中</div>
+                    </div>
+                    <div class="balance-display">
+                        <h2 id="totalAssets">¥ 1,267.<span>00</span></h2>
+                        <div class="trend positive">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            <span>+4.2% 与上月相比</span>
+                        </div>
+                    </div>
+                    <div class="balance-actions">
+                        <button id="depositBtn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> 存入资金</button>
+                        <button class="btn btn-secondary"><i class="fa-solid fa-paper-plane"></i> 全球汇款</button>
+                    </div>
+                </div>
+
+                <!-- 快捷统计卡片 -->
+                <div class="card glass stat-card">
+                    <div class="stat-icon income"><i class="fa-solid fa-arrow-down-long"></i></div>
+                    <div class="stat-info">
+                        <p>本月入账合计</p>
+                        <h4 id="totalIncome">¥ 3,000.00</h4>
+                    </div>
+                </div>
+
+                <div class="card glass stat-card">
+                    <div class="stat-icon expense"><i class="fa-solid fa-arrow-up-long"></i></div>
+                    <div class="stat-info">
+                        <p>本月支出合计</p>
+                        <h4 id="totalExpense">¥ 1,732.73</h4>
+                    </div>
+                </div>
+
+                <div class="card glass stat-card">
+                    <div class="stat-icon investment"><i class="fa-solid fa-gem"></i></div>
+                    <div class="stat-info">
+                        <p>累计投资净收益</p>
+                        <h4>+ ¥ 645,890.00</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图表与快捷操作区 -->
+            <div class="secondary-grid">
+                <!-- 资产走势图 -->
+                <div class="card glass chart-card">
+                    <div class="card-header">
+                        <h3>资产走势全览 (近6个月)</h3>
+                        <select class="custom-select">
+                            <option>全部资产</option>
+                            <option>活期存款</option>
+                            <option>专享理财</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="wealthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 快速转账 -->
+                <div class="card glass transfer-card">
+                    <div class="card-header">
+                        <h3>极速转账</h3>
+                        <button class="text-btn">管理收款人</button>
+                    </div>
+                    <div class="transfer-form">
+                        <div class="recent-contacts">
+                            <div class="contact" title="李女士"><img
+                                    src="https://ui-avatars.com/api/?name=L+M&background=333&color=fff" alt="李"></div>
+                            <div class="contact" title="王总"><img
+                                    src="https://ui-avatars.com/api/?name=W+Z&background=333&color=fff" alt="王"></div>
+                            <div class="contact" title="陈家"><img
+                                    src="https://ui-avatars.com/api/?name=C+J&background=333&color=fff" alt="陈"></div>
+                            <div class="contact add-new" title="添加新收款人"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                        <div class="input-group">
+                            <label>转账金额</label>
+                            <div class="amount-input">
+                                <span>¥</span>
+                                <input type="number" placeholder="0.00">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary full-width">立即确认</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近交易 -->
+            <div class="card glass transactions-card">
+                <div class="card-header">
+                    <h3>近期资金动向</h3>
+                    <button class="text-btn">查看完整账单</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>交易对象 / 说明</th>
+                                <th>日期</th>
+                                <th>类别</th>
+                                <th>交易状态</th>
+                                <th>金额</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsList">
+                            <!-- JS 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

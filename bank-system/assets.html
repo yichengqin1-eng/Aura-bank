@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的资产 | Aura Private Banking</title>
+    <!-- 引入高级字体 Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 图标 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .asset-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .asset-list-card {
+            padding: 32px;
+        }
+        .asset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(210, 218, 210, 1);
+        }
+        .asset-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .asset-item:first-child {
+            padding-top: 0;
+        }
+        .asset-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .asset-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .asset-icon.cash { background: rgba(52, 211, 153, 0.1); color: var(--success); }
+        .asset-icon.fund { background: rgba(31, 92, 74, 0.1); color: var(--accent-gold); }
+        .asset-icon.trust { background: rgba(31, 42, 36, 0.08); color: #44504a; }
+        .asset-icon.foreign { background: rgba(102, 112, 106, 0.1); color: #66706a; }
+        
+        .asset-name { font-weight: 500; font-size: 16px; margin-bottom: 4px; }
+        .asset-desc { font-size: 13px; color: var(--text-muted); }
+        .asset-value { font-weight: 600; font-size: 18px; text-align: right; }
+        .asset-percent { font-size: 13px; color: var(--text-muted); text-align: right; margin-top: 4px; }
+        
+        .asset-chart-container {
+            height: 320px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-crown"></i></div>
+                <h2>Aura <span>Bank</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>全景概览</span>
+                </a>
+                <a href="assets.html" class="nav-item active">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>我的资产</span>
+                </a>
+                <a href="investments.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>财富投资</span>
+                </a>
+                <a href="transfer.html" class="nav-item">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>转账汇款</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>黑金卡片</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>设置中心</span>
+                </a>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=V+I&background=DA291C&color=fff&rounded=true" alt="用户头像">
+                    <div class="user-info">
+                        <p class="user-name">覃先生 (VIP)</p>
+                        <p class="user-tier">私人银行客户</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <div class="greeting">
+                    <h1>资产全景分析</h1>
+                    <p>多元化配置，稳健穿越周期</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box glass">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="搜索资产类目或账单...">
+                    </div>
+                    <button class="icon-btn glass"><i class="fa-regular fa-bell"></i><span class="badge"></span></button>
+                    <button class="icon-btn glass"><i class="fa-solid fa-headset"></i></button>
+                </div>
+            </header>
+
+            <!-- 核心资产概览 -->
+            <div class="asset-overview">
+                <!-- 资产大类列表 -->
+                <div class="card glass asset-list-card">
+                    <div class="card-header">
+                        <h3>资产配置比例</h3>
+                        <button class="text-btn">下载分析报告</button>
+                    </div>
+                    <div class="asset-list">
+                        <div class="asset-item">
+                            <div class="asset-info">
+                                <div class="asset-icon cash"><i class="fa-solid fa-money-bill-wave"></i></div>
+                                <div>
+                                    <div class="asset-name">现金及活期存款</div>
+                                    <div class="asset-desc">包含人民币及外币活期</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="asset-value">¥ 4,250,000.00</div>
+                                <div class="asset-percent">占比 22.8%</div>
+                            </div>
+                        </div>
+                        <div class="asset-item">
+                            <div class="asset-info">
+                                <div class="asset-icon fund"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                                <div>
+                                    <div class="asset-name">专享理财产品</div>
+                                    <div class="asset-desc">稳健型及封闭式基金</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="asset-value">¥ 8,600,000.00</div>
+                                <div class="asset-percent">占比 46.1%</div>
+                            </div>
+                        </div>
+                        <div class="asset-item">
+                            <div class="asset-info">
+                                <div class="asset-icon trust"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                                <div>
+                                    <div class="asset-name">家族信托</div>
+                                    <div class="asset-desc">长期传承财富配置</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="asset-value">¥ 4,500,000.00</div>
+                                <div class="asset-percent">占比 24.1%</div>
+                            </div>
+                        </div>
+                        <div class="asset-item">
+                            <div class="asset-info">
+                                <div class="asset-icon foreign"><i class="fa-solid fa-earth-americas"></i></div>
+                                <div>
+                                    <div class="asset-name">海外资产</div>
+                                    <div class="asset-desc">美元债及海外基金</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="asset-value">¥ 1,304,390.00</div>
+                                <div class="asset-percent">占比 7.0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 资产占比图表 -->
+                <div class="card glass">
+                    <div class="card-header">
+                        <h3>资产分布视图</h3>
+                    </div>
+                    <div class="asset-chart-container">
+                        <canvas id="assetsDoughnutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 具体账户列表 -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3>我的账户列表</h3>
+                    <button class="btn btn-primary" style="padding: 8px 16px; border-radius: 8px;"><i class="fa-solid fa-plus"></i> 添加账户</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>账户类型</th>
+                                <th>账号尾号</th>
+                                <th>开户时间</th>
+                                <th>状态</th>
+                                <th>账户余额</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="tx-user">
+                                        <div class="tx-icon"><i class="fa-regular fa-credit-card"></i></div>
+                                        <div>
+                                            <div class="tx-title">黑金储蓄卡</div>
+                                            <div class="tx-date">活期结算账户</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>**** 8888</td>
+                                <td>2019-05-12</td>
+                                <td><span class="tx-status status-completed">正常</span></td>
+                                <td class="tx-amount">¥ 2,850,000.00</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="tx-user">
+                                        <div class="tx-icon" style="background: rgba(102, 112, 106, 0.1); color: #66706a;"><i class="fa-solid fa-globe"></i></div>
+                                        <div>
+                                            <div class="tx-title">多币种财富专户</div>
+                                            <div class="tx-date">外汇理财专用</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>**** 9921</td>
+                                <td>2021-11-05</td>
+                                <td><span class="tx-status status-completed">正常</span></td>
+                                <td class="tx-amount">$ 180,000.00</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="tx-user">
+                                        <div class="tx-icon" style="background: rgba(31, 92, 74, 0.1); color: var(--accent-gold);"><i class="fa-solid fa-file-contract"></i></div>
+                                        <div>
+                                            <div class="tx-title">基金交易专户</div>
+                                            <div class="tx-date">理财认购分红</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>**** 3345</td>
+                                <td>2020-03-22</td>
+                                <td><span class="tx-status status-completed">正常</span></td>
+                                <td class="tx-amount">¥ 8,600,000.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

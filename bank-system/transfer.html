@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>转账汇款 | Aura Private Banking</title>
+    <!-- 引入高级字体 Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 图标 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .transfer-layout {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 24px;
+        }
+        .large-transfer-form label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-row {
+            margin-bottom: 24px;
+        }
+        .form-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 16px;
+            color: var(--text-main);
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(31, 92, 74, 0.14);
+        }
+        .amount-display {
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        .amount-display::placeholder {
+            color: rgba(61, 61, 61, 0.45);
+        }
+        .account-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--panel-border);
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .account-selector:hover {
+            border-color: var(--panel-border-hover);
+            background: rgba(245, 245, 247, 0.94);
+        }
+        .account-info h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .account-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-crown"></i></div>
+                <h2>Aura <span>Bank</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>全景概览</span>
+                </a>
+                <a href="assets.html" class="nav-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>我的资产</span>
+                </a>
+                <a href="investments.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>财富投资</span>
+                </a>
+                <a href="transfer.html" class="nav-item active">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>转账汇款</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>黑金卡片</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>设置中心</span>
+                </a>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=V+I&background=DA291C&color=fff&rounded=true" alt="用户头像">
+                    <div class="user-info">
+                        <p class="user-name">覃先生 (VIP)</p>
+                        <p class="user-tier">私人银行客户</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="greeting">
+                    <h1>转账与国际汇款</h1>
+                    <p>极速、安全、无缝的高端资金流转通道</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-btn glass"><i class="fa-regular fa-bell"></i></button>
+                    <button class="icon-btn glass"><i class="fa-solid fa-headset"></i></button>
+                </div>
+            </header>
+
+            <div class="transfer-layout">
+                <!-- 左侧：主要转账表单 -->
+                <div class="card glass large-transfer-form">
+                    <div class="card-header" style="margin-bottom: 32px;">
+                        <h3>发起新转账</h3>
+                        <div class="premium-badge"><i class="fa-solid fa-shield-halved"></i> U盾安全守护中</div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <label>转出账户</label>
+                        <div class="account-selector">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div class="tx-icon" style="background: rgba(31, 92, 74, 0.1); color: var(--accent-gold);"><i class="fa-regular fa-credit-card"></i></div>
+                                <div class="account-info">
+                                    <h4>Aura 黑金储蓄卡 (8888)</h4>
+                                    <p>可用余额: ¥ 2,850,000.00</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-down" style="color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>收款人姓名/账号</label>
+                        <input type="text" id="payeeName" class="form-input" placeholder="输入姓名、银行卡号或手机号匹配...">
+                    </div>
+
+                    <div class="form-row" style="margin-top: 40px;">
+                        <label>转账金额 (CNY)</label>
+                        <div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--panel-border); padding-bottom: 16px;">
+                            <span style="font-size: 32px; color: var(--text-main);">¥</span>
+                            <input type="number" id="transferAmount" class="amount-display" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>转账附言 (选填)</label>
+                        <input type="text" class="form-input" placeholder="添加备注信息...">
+                    </div>
+
+                    <div style="display: flex; gap: 16px; margin-top: 48px;">
+                        <button class="btn btn-secondary" style="flex: 1;">存入草稿</button>
+                        <button id="confirmTransferBtn" class="btn btn-primary" style="flex: 2; font-size: 16px; padding: 16px;">下一步：验证密码验证码</button>
+                    </div>
+                </div>
+
+                <!-- 右侧：常用收款人 & 快捷面板 -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <div class="card glass transfer-card">
+                        <div class="card-header">
+                            <h3>最近转账联系人</h3>
+                            <button class="text-btn">管理</button>
+                        </div>
+                        <div class="recent-contacts" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div class="contact" style="width: 56px; height: 56px;" title="李女士"><img src="https://ui-avatars.com/api/?name=L+M&background=333&color=fff" alt="李"></div>
+                                <span style="font-size: 13px; color: var(--text-muted);">李女士</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div class="contact" style="width: 56px; height: 56px;" title="王总"><img src="https://ui-avatars.com/api/?name=W+Z&background=333&color=fff" alt="王"></div>
+                                <span style="font-size: 13px; color: var(--text-muted);">王总</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div class="contact" style="width: 56px; height: 56px;" title="陈家"><img src="https://ui-avatars.com/api/?name=C+J&background=333&color=fff" alt="陈"></div>
+                                <span style="font-size: 13px; color: var(--text-muted);">陈家</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div class="contact add-new" style="width: 56px; height: 56px;" title="添加"><i class="fa-solid fa-plus"></i></div>
+                                <span style="font-size: 13px; color: var(--text-muted);">添加联系人</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h3>转账说明与限额</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+                            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(210, 218, 210, 1); padding-bottom: 12px;">
+                                <span>单笔限额</span>
+                                <span style="color: var(--text-main);">¥ 5,000,000.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(210, 218, 210, 1); padding-bottom: 12px;">
+                                <span>日累计限额</span>
+                                <span style="color: var(--text-main);">¥ 20,000,000.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>到账时间</span>
+                                <span style="color: var(--text-main);">实时到账</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 24px; padding: 16px; background: rgba(31, 92, 74, 0.06); border-left: 3px solid #1f5c4a; border-radius: 4px; font-size: 13px; color: #1f2a24;">
+                            <strong>提示：</strong> 您正在使用高级 VIP 通道，大额转账将在 2 小时内由专属客户经理进行电话复核，请保持手机畅通。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
